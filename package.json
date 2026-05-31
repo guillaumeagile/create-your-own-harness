@@ -1,0 +1,23 @@
+{
+  "name": "agentic-coding-api",
+  "version": "1.0.0",
+  "description": "Web API built with Next.js and Bun",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "next": "^16.2.6",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/react": "^19.0.0",
+    "typescript": "^5.5.3"
+  },
+  "private": true
+}
