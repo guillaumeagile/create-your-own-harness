@@ -15,6 +15,12 @@ bun.lockb
 /build
 /dist
 
+# Database
+/data
+
+# TypeScript
+*.tsbuildinfo
+
 # Misc
 .DS_Store
 *.pem

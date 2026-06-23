@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import { ReactNode } from 'react';
+import './app.css';
 
 export const metadata: Metadata = {
-  title: 'Agentic Coding API',
-  description: 'Web API built with Next.js and Bun',
+  title: 'Trekking Backpack Planner',
+  description: 'Collaborative backpack planning for trekking weekends',
 };
 
 export default function RootLayout({
