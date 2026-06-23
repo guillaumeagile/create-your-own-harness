@@ -1,12 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { z } from 'zod';
 import { auth } from '@/lib/auth';
 import db from '@/lib/db';
 import { nanoid } from 'nanoid';
-
-const joinGroupSchema = z.object({
-  inviteCode: z.string().length(6).toUpperCase(),
-});
+import { joinGroupSchema } from '@/lib/schemas';
+import { ZodError } from 'zod';
 
 export async function POST(request: NextRequest) {
   const session = await auth();
@@ -57,7 +54,7 @@ export async function POST(request: NextRequest) {
       { status: 200 }
     );
   } catch (error) {
-    if (error instanceof z.ZodError) {
+    if (error instanceof ZodError) {
       return NextResponse.json(
         { error: 'Invalid input', details: error.issues },
         { status: 400 }

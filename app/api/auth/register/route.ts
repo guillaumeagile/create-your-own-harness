@@ -1,14 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import bcrypt from 'bcryptjs';
-import { z } from 'zod';
 import db from '@/lib/db';
 import { nanoid } from 'nanoid';
-
-const registerSchema = z.object({
-  email: z.string().email(),
-  password: z.string().min(8),
-  name: z.string().min(2).max(100),
-});
+import { registerSchema } from '@/lib/schemas';
+import { ZodError } from 'zod';
 
 export async function POST(request: NextRequest) {
   try {
@@ -43,7 +38,7 @@ export async function POST(request: NextRequest) {
       { status: 201 }
     );
   } catch (error) {
-    if (error instanceof z.ZodError) {
+    if (error instanceof ZodError) {
       return NextResponse.json(
         { error: 'Invalid input', details: error.issues },
         { status: 400 }

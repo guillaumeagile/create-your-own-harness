@@ -1,14 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { z } from 'zod';
 import { auth } from '@/lib/auth';
 import db from '@/lib/db';
-
-const updateGroupSchema = z.object({
-  name: z.string().min(2).max(100).optional(),
-  destination: z.string().optional(),
-  trek_date: z.string().optional(),
-  max_weight: z.number().min(1000).max(50000).optional(),
-});
+import { updateGroupSchema } from '@/lib/schemas';
+import { ZodError } from 'zod';
 
 export async function GET(
   request: NextRequest,
@@ -108,7 +102,7 @@ export async function PUT(
 
     return NextResponse.json({ message: 'Group updated successfully' });
   } catch (error) {
-    if (error instanceof z.ZodError) {
+    if (error instanceof ZodError) {
       return NextResponse.json(
         { error: 'Invalid input', details: error.issues },
         { status: 400 }
