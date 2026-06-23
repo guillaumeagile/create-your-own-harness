@@ -4,6 +4,7 @@ import bcrypt from 'bcryptjs';
 import db from './db';
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
+  secret: process.env.NEXTAUTH_SECRET,
   providers: [
     Credentials({
       credentials: {
