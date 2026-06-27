@@ -34,9 +34,8 @@ export function CreateGroupForm() {
       return;
     }
 
+    router.push('/dashboard');
     router.refresh();
-    setState({ status: 'idle' });
-    setName(''); setDestination(''); setDate(''); setMaxWeight('');
   }
 
   return (

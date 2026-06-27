@@ -36,6 +36,17 @@ Route handler in `app/api/<domain>/route.ts` — thin wrapper only (auth → val
 
 Use centralized `toHttpError(error: DomainError)` in route handlers (GUIDELINES §4.3).
 
+## Refreshing server components after mutations (GUIDELINES §8.5)
+
+After a successful mutation in a client component, always use both:
+
+```typescript
+router.push('/current-path');
+router.refresh();
+```
+
+Never rely on `router.refresh()` alone — it does not reliably trigger a server component re-render.
+
 ## After coding
 
 1. Run `bun run build`

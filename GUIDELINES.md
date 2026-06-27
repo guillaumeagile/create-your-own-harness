@@ -551,6 +551,34 @@ Every form should have:
 - visible focus states
 - no color-only meaning
 
+### 8.5 Refreshing Server Components After Mutations
+
+`router.refresh()` alone is not reliable after a client-side mutation in the App Router. It invalidates the cache but does not guarantee the server component re-renders visibly.
+
+After a successful mutation (create, join, delete), always combine:
+
+```typescript
+router.push('/current-path');
+router.refresh();
+```
+
+`router.push()` triggers a full navigation to the same route, which forces the server component to re-run and fetch updated data. `router.refresh()` invalidates the cache so stale data is not served.
+
+Bad:
+
+```typescript
+await fetch('/api/groups', { method: 'POST', ... });
+router.refresh(); // may not visibly update the group list
+```
+
+Good:
+
+```typescript
+await fetch('/api/groups', { method: 'POST', ... });
+router.push('/dashboard');
+router.refresh();
+```
+
 ---
 
 ## 9. Tailwind and Styling Rules
