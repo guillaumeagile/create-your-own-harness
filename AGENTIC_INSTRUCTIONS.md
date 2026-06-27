@@ -8,7 +8,7 @@ Build a collaborative web application for a group of friends to prepare and mana
 ### Frontend
 - **Framework**: Next.js 16 with App Router
 - **Rendering**: Server-Side Rendering (SSR) using React Server Components
-- **Styling**: Tailwind CSS v4
+- **Styling**: Tailwind CSS v3
 - **Language**: TypeScript
 
 ### Backend
@@ -46,94 +46,6 @@ Build a collaborative web application for a group of friends to prepare and mana
 - Server-side validation before persistence
 
 
-## Architecture
-
-### Database Schema (SQLite)
-
-```sql
--- Users
-CREATE TABLE users (
-  id TEXT PRIMARY KEY,
-  email TEXT UNIQUE NOT NULL,
-  password_hash TEXT NOT NULL,
-  name TEXT NOT NULL,
-  created_at INTEGER NOT NULL
-);
-
--- Groups
-CREATE TABLE groups (
-  id TEXT PRIMARY KEY,
-  name TEXT NOT NULL,
-  destination TEXT,
-  trek_date INTEGER,
-  max_weight INTEGER NOT NULL DEFAULT 15000,  -- in grams (15kg default)
-  created_by TEXT NOT NULL,
-  created_at INTEGER NOT NULL,
-  FOREIGN KEY (created_by) REFERENCES users(id)
-);
-
--- Group Members
-CREATE TABLE group_members (
-  id TEXT PRIMARY KEY,
-  group_id TEXT NOT NULL,
-  user_id TEXT NOT NULL,
-  joined_at INTEGER NOT NULL,
-  FOREIGN KEY (group_id) REFERENCES groups(id),
-  FOREIGN KEY (user_id) REFERENCES users(id),
-  UNIQUE(group_id, user_id)
-);
-
--- Backpack Items
-CREATE TABLE items (
-  id TEXT PRIMARY KEY,
-  group_id TEXT NOT NULL,
-  name TEXT NOT NULL,
-  quantity INTEGER DEFAULT 1,
-  weight INTEGER NOT NULL,  -- in grams per unit
-  category TEXT NOT NULL,
-  assigned_to TEXT,
-  is_packed INTEGER DEFAULT 0,
-  created_by TEXT NOT NULL,
-  created_at INTEGER NOT NULL,
-  FOREIGN KEY (group_id) REFERENCES groups(id),
-  FOREIGN KEY (assigned_to) REFERENCES users(id),
-  FOREIGN KEY (created_by) REFERENCES users(id)
-);
-```
-
-### API Routes Structure
-
-```
-app/api/
-├── auth/
-│   ├── register/route.ts    # POST - Register new user
-│   ├── login/route.ts       # POST - Login
-│   └── logout/route.ts      # POST - Logout
-├── groups/
-│   ├── route.ts             # GET (list), POST (create)
-│   ├── [id]/route.ts        # GET, PUT, DELETE
-│   └── [id]/join/route.ts   # POST (join via invite code)
-└── items/
-    ├── route.ts             # GET (list), POST (create)
-    └── [id]/route.ts        # GET, PUT (toggle packed), DELETE
-```
-
-### Pages Structure
-
-```
-app/
-├── layout.tsx               # Root layout with auth provider
-├── page.tsx                 # Landing page
-├── login/
-│   └── page.tsx             # Login form
-├── register/
-│   └── page.tsx             # Registration form
-├── dashboard/
-│   └── page.tsx             # User's groups list
-└── groups/
-    └── [id]/
-        └── page.tsx         # Group detail with backpack items
-```
 
 ## Security Requirements
 

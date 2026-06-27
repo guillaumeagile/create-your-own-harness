@@ -1,1 +1,3 @@
-// redo the dev of the main page
+export default function Home() {
+  return <div>Agentic Coding API</div>;
+}
