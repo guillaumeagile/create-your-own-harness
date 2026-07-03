@@ -1,19 +1,22 @@
 import type { Metadata } from 'next';
-import { ReactNode } from 'react';
+import { SessionProvider } from 'next-auth/react';
+import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Agentic Coding API',
-  description: 'Web API built with Next.js and Bun',
+  title: 'Trekking Backpack Planner',
+  description: 'Collaborative backpack planning for trekking trips',
 };
 
 export default function RootLayout({
   children,
 }: {
-  children: ReactNode;
+  children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body>{children}</body>
+    <html lang="en">
+      <body>
+        <SessionProvider>{children}</SessionProvider>
+      </body>
     </html>
   );
 }
